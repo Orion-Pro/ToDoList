@@ -1,10 +1,10 @@
 # This is a sample Python script.
 
-
 # Press Shift+F10 to execute it or replace it with your code.
 
 from Task import Bread
 from pathlib import Path
+import datetime
 
 
 cwd = Path('task_list.txt')
@@ -21,6 +21,17 @@ def read_from_file():
     content.strip(",")
     print(content)
 
+def list_overdue(task_list):
+    today = datetime.datetime.today()
+    for task in task_list:
+        if task.dueDate.year > today.year or task.dueDate.month > today.month or task.dueDate.day > today.day:
+          print(f"{task.title}")
+        else:
+            continue
+
+
+
+
 def main():
 
     task_list = []
@@ -32,9 +43,17 @@ def main():
 
         if choice == 'N':
             newTaskTitle = input("Task: ")
-            newTaskDueDate = input("Due Date (DD/MM/YYYY): ")
             newTask.title=newTaskTitle
-            newTask.dueDate=newTaskDueDate
+            date = input("Due Date (YYYY-MM-DD): ")
+            dates = date.split('-')
+
+            #casting to work on the datetime constructor
+            year = int(dates[0])
+            month = int(dates[1])
+            day = int(dates[2])
+
+            newTaskDueDate = datetime.datetime(year, month, day)
+            newTask.dueDate = newTaskDueDate
             task_list.append(newTask)
 
         elif choice == 'L':
@@ -50,6 +69,9 @@ def main():
         elif choice == 'Q':
             write_to_file(task_list)
             break
+
+        elif choice == 'O':
+            list_overdue(task_list)
 
         else:
             print("Invalid Input")
