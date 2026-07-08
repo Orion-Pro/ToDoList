@@ -12,4 +12,4 @@ class Bread:
     #     return self.getDueDate()
 
     def to_string(self):
-        return f"{self.title} \t{self.dueDate}"
+        return f"{self.title} \tDue: {self.dueDate.day}-{self.dueDate.month}-{self.dueDate.year}"
