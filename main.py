@@ -6,6 +6,7 @@ import datetime
 
 cwd = "task_list.txt"
 file = open(cwd)
+file_counter = 0
 
 #For now, overwrites each time. (parse or store a counter)
 #Cannot store more than once. Overwrites line everytime I add a new task.
@@ -41,10 +42,12 @@ def sync_list(task_list):
         print(f"File is Empty.")
         return
     else:
-
         for line in to_print:
-            print(line)
+            print(line, end="")
 
+def mark_complete(task_list):
+    target = int(input("Complete Task #")) - 1
+    task_list.remove(task_list[target])
 
 def main():
 
@@ -87,6 +90,9 @@ def main():
         elif choice == 'O':
             list_overdue(task_list)
 
+        elif choice == 'R':
+            mark_complete(task_list)
+
         else:
             print("Invalid Input")
 
@@ -95,4 +101,4 @@ def main():
 if __name__ == '__main__':
     main()
 
-# Add feature to remove completed task
+# Fix read/write to file (avoid duplicacy and redundancy)
