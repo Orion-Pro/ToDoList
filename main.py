@@ -1,5 +1,5 @@
-from task import task
 from task_list import task_list
+from task import task
 import datetime
 
 # For now, overwrites each time. (parse or store a counter)
@@ -20,29 +20,29 @@ def main():
     to_do_list.sync_list()
 
     while True:
+        new_task = task("", "")
         choice = input()
 
         if choice == 'N':
-            newTask = task("", "")
-            newTaskTitle = input("Task: ")
-            newTask.title = newTaskTitle
+            new_task_title = input("Task: ")
+            new_task.title = new_task_title
 
-            date = input("Due Date (DD/MM/YYYY): ")
-            dates = date.split('/')
+            task_date = input("Due Date (DD/MM/YYYY): ")
+            split_date = task_date.split('/')
 
             #casting to work on the datetime constructor
-            day = int(dates[0])
-            month = int(dates[1])
-            year = int(dates[2])
+            day = int(split_date[0])
+            month = int(split_date[1])
+            year = int(split_date[2])
 
-            newTask.dueDate = datetime.date(year, month, day)
-            to_do_list.list.append(newTask)
+            new_task.due_date = datetime.date(year, month, day)
+            to_do_list.list.append(new_task)
 
         elif choice == 'L':
             counter = 0
-            for task in to_do_list.list:
+            for item in to_do_list.list:
                 counter += 1
-                to_write = str(task.to_string())
+                to_write = str(item.to_string())
                 print(f"Task {counter}: " + to_write)
 
         elif choice == 'P':
@@ -50,6 +50,7 @@ def main():
 
         elif choice == 'Q':
             to_do_list.write_to_file()
+            break
 
         elif choice == 'O':
             to_do_list.list_overdue()
