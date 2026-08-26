@@ -1,13 +1,13 @@
 class task:
-    def __init__(self, title, dueDate):
+    def __init__(self, title, due_date):
         self.title = title
-        self.dueDate = dueDate
+        self.due_date = due_date
 
-    # def getTitle(self):
-    #     return self.title
-    #
-    # def getDueDate(self):
-    #     return self.getDueDate()
+    def get_title(self) -> str:
+        return self.title
+    
+    def get_due_date(self) -> str:
+        return self.due_date
 
     def to_string(self):
-        return f"{self.title} \tDue: {self.dueDate.day}-{self.dueDate.month}-{self.dueDate.year}"
+        return f"{self.title} \tDue: {self.due_date.day}-{self.due_date.month}-{self.due_date.year}"
