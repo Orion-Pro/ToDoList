@@ -1,6 +1,4 @@
-
-
-class Bread:
+class task:
     def __init__(self, title, dueDate):
         self.title = title
         self.dueDate = dueDate
