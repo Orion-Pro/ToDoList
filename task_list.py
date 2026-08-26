@@ -1,4 +1,5 @@
 import datetime
+from task import task
 
 class task_list:
     def __init__(self, entry_count, list, file_path):
@@ -6,11 +7,13 @@ class task_list:
         self.list = list
         self.file_path = file_path
 
-    def write_to_file(self):
+    def write_to_file(self, offset):
         file = open(self.file_path, 'a')
         file_counter_addition = 0
-        for task in self.list:
-            to_write = str(task.to_string())
+        for item in self.list[offset:len(self.list)]:
+            to_write = ""
+            to_write = to_write + item.title + ";" + item.due_date
+
             file.write(to_write)
             file_counter_addition = file_counter_addition + 1
 
@@ -27,13 +30,17 @@ class task_list:
             print(line)
 
     def read_from_file(self):
-        to_read = self.file_path.read_lines()
+        file = open(self.file_path, 'r')
+        to_read = file.readlines()
+        for line in to_read:
+            line.replace(';', ' ')
+
         return to_read
 
     def list_overdue(self):
         today = datetime.datetime.today()
         for task in self.list:
-            if task.dueDate.year < today.year or task.dueDate.month < today.month or task.dueDate.day < today.day:
+            if task.due_date.year < today.year or task.due_date.month < today.month or task.due_date.day < today.day:
                 print(task.title)
                 # print(f"{task.title}")
             else:
@@ -43,8 +50,6 @@ class task_list:
         new_list = []
         new_list = new_list + self.list + self.read_from_file()
         self.list = new_list
-
-        # return self
     
     def mark_complete(self):
         target = int(input("Complete Task #")) - 1
